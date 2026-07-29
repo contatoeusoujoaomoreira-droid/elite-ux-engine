@@ -11,6 +11,7 @@ import { toast } from "@/hooks/use-toast";
 
 interface UserRow {
   id: string;
+  name: string;
   email: string;
   roles: AppRole[];
 }
@@ -23,8 +24,19 @@ const SuperAdminPanel = () => {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data: roleData } = await supabase.from("user_roles" as any).select("user_id, role");
-    // We cannot list auth.users from the client. Use what we have via roles + current session.
+    const [{ data: roleData }, { data: profileData }] = await Promise.all([
+      supabase.from("user_roles" as any).select("user_id, role"),
+      supabase.from("profiles" as any).select("id, email, full_name"),
+    ]);
+
+    const profiles = new Map<string, { email: string; name: string }>();
+    (profileData as any[] || []).forEach((p) => {
+      profiles.set(p.id, {
+        email: p.email || "",
+        name: p.full_name || p.email || "",
+      });
+    });
+
     const map = new Map<string, AppRole[]>();
     (roleData as any[] || []).forEach((r) => {
       const arr = map.get(r.user_id) || [];
@@ -33,7 +45,8 @@ const SuperAdminPanel = () => {
     });
     const rows: UserRow[] = Array.from(map.entries()).map(([id, roles]) => ({
       id,
-      email: id.substring(0, 8) + "…",
+      name: profiles.get(id)?.name || "Usuário sem perfil",
+      email: profiles.get(id)?.email || "",
       roles,
     }));
     setUsers(rows);
@@ -52,8 +65,24 @@ const SuperAdminPanel = () => {
   }, [isSuperAdmin, load]);
 
   const grantRole = async (userId: string, role: AppRole) => {
-    const { error } = await supabase.from("user_roles" as any).insert({ user_id: userId, role });
-    if (error) { toast({ title: "Erro", description: error.message, variant: "destructive" }); return; }
+    const user = users.find((u) => u.id === userId);
+    if (user?.roles.includes(role)) {
+      toast({ title: "Permissão já existe", description: `${user.name} já possui a role ${role}.` });
+      return;
+    }
+    const { error } = await supabase
+      .from("user_roles" as any)
+      .upsert({ user_id: userId, role } as any, { onConflict: "user_id,role", ignoreDuplicates: true });
+    if (error) {
+      const duplicate = error.code === "23505" || error.message.includes("duplicate key");
+      toast({
+        title: duplicate ? "Permissão já existe" : "Erro",
+        description: duplicate ? `Esta conta já possui a role ${role}.` : error.message,
+        variant: duplicate ? "default" : "destructive",
+      });
+      if (duplicate) load();
+      return;
+    }
     await logAudit("role.grant", "user", userId, { role });
     toast({ title: "Permissão concedida", description: `Role ${role} adicionada.` });
     load();
@@ -106,7 +135,7 @@ const SuperAdminPanel = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>User ID</TableHead>
+                    <TableHead>Usuário</TableHead>
                     <TableHead>Roles</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
@@ -114,7 +143,10 @@ const SuperAdminPanel = () => {
                 <TableBody>
                   {users.map((u) => (
                     <TableRow key={u.id}>
-                      <TableCell className="font-mono text-xs">{u.id}</TableCell>
+                      <TableCell>
+                        <div className="font-medium text-sm">{u.name}</div>
+                        {u.email && <div className="text-xs text-muted-foreground">{u.email}</div>}
+                      </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
                           {u.roles.map((r) => (
@@ -147,8 +179,8 @@ const SuperAdminPanel = () => {
             </div>
           )}
           <p className="text-xs text-muted-foreground mt-3">
-            Para listar e-mails completos e desativar contas, será necessária uma Edge Function com Service Role.
-            Por ora, a coluna User ID identifica cada conta e as permissões podem ser atribuídas/revogadas com segurança.
+            Os nomes/e-mails vêm do perfil de cada conta (criado no primeiro login). Contas que ainda não
+            acessaram o painel aparecem como "Usuário sem perfil".
           </p>
         </CardContent>
       </Card>

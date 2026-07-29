@@ -14,9 +14,23 @@ const AdminLogin = ({ onAuthenticated }: AdminLoginProps) => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setLoginError("Credenciais inválidas");
-    else onAuthenticated();
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) { setLoginError("Credenciais inválidas"); return; }
+    const user = data.user;
+    if (user) {
+      await supabase.from("profiles" as any).upsert(
+        {
+          id: user.id,
+          email: user.email,
+          full_name:
+            (user.user_metadata as any)?.full_name ||
+            (user.user_metadata as any)?.name ||
+            (user.email || "").split("@")[0],
+        } as any,
+        { onConflict: "id" }
+      );
+    }
+    onAuthenticated();
   };
 
   return (
