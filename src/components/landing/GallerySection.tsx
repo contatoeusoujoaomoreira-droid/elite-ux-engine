@@ -130,6 +130,7 @@ const GallerySection = () => {
             onClick={() => setSelected(null)}
           >
             <button
+              aria-label="Fechar"
               className="absolute top-6 right-6 text-muted-foreground hover:text-foreground transition z-10"
               onClick={() => setSelected(null)}
             >
@@ -137,6 +138,7 @@ const GallerySection = () => {
             </button>
 
             <button
+              aria-label="Anterior"
               className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-card flex items-center justify-center text-foreground hover:text-primary transition z-10"
               onClick={(e) => { e.stopPropagation(); navigate(-1); }}
             >
@@ -144,11 +146,13 @@ const GallerySection = () => {
             </button>
 
             <button
+              aria-label="Próximo"
               className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-card flex items-center justify-center text-foreground hover:text-primary transition z-10"
               onClick={(e) => { e.stopPropagation(); navigate(1); }}
             >
               <ChevronRight className="w-6 h-6" />
             </button>
+
 
             <motion.div
               key={selected}

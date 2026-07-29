@@ -45,8 +45,8 @@ const HeroSection = () => {
               transition={{ delay: 0.3, duration: 0.7 }}
               className="block"
             >
-              Seu Próximo Nível{" "}
-              <span className="text-gradient-gold">Profissional</span>
+              Ellite Coworking em{" "}
+              <span className="text-gradient-gold">Moema</span>
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 30 }}
@@ -54,9 +54,10 @@ const HeroSection = () => {
               transition={{ delay: 0.5, duration: 0.7 }}
               className="block"
             >
-              Começa Aqui.
+              Seu Próximo Nível Profissional
             </motion.span>
           </h1>
+
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

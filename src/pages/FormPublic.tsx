@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle, ArrowRight, ArrowLeft } from "lucide-react";
+import Seo from "@/components/Seo";
+
 
 const FormPublic = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -251,7 +253,12 @@ const FormPublic = () => {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: bgColor }}>
-      {/* Progress */}
+      <Seo
+        title={`${form?.title ?? "Formulário"} | Ellite Coworking`}
+        description={form?.description || `Preencha o formulário ${form?.title ?? ""} do Ellite Coworking em Moema, São Paulo, e fale com a nossa equipe.`}
+        path={`/f/${slug ?? ""}`}
+      />
+
       <div className="fixed top-0 left-0 right-0 z-10">
         <div className="h-1 w-full bg-white/10">
           <div className="h-full transition-all duration-500" style={{ width: `${progress}%`, background: primaryColor }} />
