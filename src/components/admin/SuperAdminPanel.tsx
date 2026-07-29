@@ -179,8 +179,8 @@ const SuperAdminPanel = () => {
             </div>
           )}
           <p className="text-xs text-muted-foreground mt-3">
-            Para listar e-mails completos e desativar contas, será necessária uma Edge Function com Service Role.
-            Por ora, a coluna User ID identifica cada conta e as permissões podem ser atribuídas/revogadas com segurança.
+            Os nomes/e-mails vêm do perfil de cada conta (criado no primeiro login). Contas que ainda não
+            acessaram o painel aparecem como "Usuário sem perfil".
           </p>
         </CardContent>
       </Card>
