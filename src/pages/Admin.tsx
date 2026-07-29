@@ -18,6 +18,7 @@ import FormsModule from "@/components/forms/FormsModule";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Menu } from "lucide-react";
 
+import Seo from "@/components/Seo";
 const AdminPage = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
