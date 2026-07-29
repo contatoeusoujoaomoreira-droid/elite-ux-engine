@@ -135,7 +135,7 @@ const SuperAdminPanel = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>User ID</TableHead>
+                    <TableHead>Usuário</TableHead>
                     <TableHead>Roles</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
@@ -143,7 +143,10 @@ const SuperAdminPanel = () => {
                 <TableBody>
                   {users.map((u) => (
                     <TableRow key={u.id}>
-                      <TableCell className="font-mono text-xs">{u.id}</TableCell>
+                      <TableCell>
+                        <div className="font-medium text-sm">{u.name}</div>
+                        {u.email && <div className="text-xs text-muted-foreground">{u.email}</div>}
+                      </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
                           {u.roles.map((r) => (
