@@ -27,8 +27,19 @@ const AnalyticsOverview = ({
 
   // Calculate top source
   const sources: Record<string, number> = {};
+  const safeHostname = (value: string) => {
+    try {
+      return new URL(value).hostname;
+    } catch {
+      try {
+        return new URL(`https://${value}`).hostname;
+      } catch {
+        return "Direto";
+      }
+    }
+  };
   trafficData.forEach(t => {
-    const src = t.utm_source || (t.referrer ? new URL(t.referrer).hostname : "Direto");
+    const src = t.utm_source || (t.referrer ? safeHostname(t.referrer) : "Direto");
     sources[src] = (sources[src] || 0) + 1;
   });
   const topSource = Object.entries(sources).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
