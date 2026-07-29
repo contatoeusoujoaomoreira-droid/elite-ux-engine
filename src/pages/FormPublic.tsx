@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle, ArrowRight, ArrowLeft } from "lucide-react";
+import Seo from "@/components/Seo";
+
 
 const FormPublic = () => {
   const { slug } = useParams<{ slug: string }>();
