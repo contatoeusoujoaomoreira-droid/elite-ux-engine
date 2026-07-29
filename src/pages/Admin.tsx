@@ -138,7 +138,14 @@ const AdminPage = () => {
 
   return (
     <SidebarProvider>
+      <Seo
+        title="Painel Admin | Ellite Coworking"
+        description="Painel administrativo do Ellite Coworking: analytics, CRM, formulários e configurações de rastreamento."
+        path="/admin"
+        noindex
+      />
       <div className="min-h-screen flex w-full bg-background">
+
         <AdminSidebar activeTab={activeTab} onTabChange={setActiveTab} onLogout={handleLogout} />
 
         <div className="flex-1 flex flex-col min-w-0">
