@@ -65,8 +65,8 @@ const HeroSection = () => {
             transition={{ delay: 0.7, duration: 0.6 }}
             className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed"
           >
-            Um escritório que transmite autoridade, gera confiança e impressiona seus clientes.
-            Infraestrutura completa sem os custos de um escritório tradicional.
+            Um coworking enxuto em Moema para profissionais e pequenas equipes de até 5 pessoas.
+            Estações compartilhadas, sala de reunião e sala privativa, com uso por hora ou diária.
           </motion.p>
 
           <motion.a

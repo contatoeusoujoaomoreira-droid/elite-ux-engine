@@ -10,11 +10,12 @@ const plans = [
     features: [
       "1 estação de trabalho compartilhada",
       "Wi-Fi de alta velocidade",
-      "Café e água free",
+      "Café: até 3 cápsulas grátis",
+      "Água filtrada grátis",
       "Sem fidelidade — pague só pelo que usar",
     ],
     popular: false,
-    href: "https://wa.me/5511976790653?text=Ol%C3%A1!%20Gostaria%20de%20garantir%20minha%20esta%C3%A7%C3%A3o%20por%20Hora%20(R$%2040)%20no%20Ellite%20Coworking.",
+    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20garantir%20minha%20esta%C3%A7%C3%A3o%20por%20Hora%20(R$%2040)%20no%20Ellite%20Coworking.",
   },
   {
     name: "Sala de Reunião",
@@ -24,16 +25,30 @@ const plans = [
     features: [
       "Sala de reunião para atendimentos",
       "Wi-Fi de alta velocidade",
-      "Café e água free",
+      "Café: até 3 cápsulas grátis",
+      "Água filtrada grátis",
       "Ideal para reuniões com clientes",
     ],
     popular: true,
-    href: "https://wa.me/5511976790653?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20a%20Sala%20de%20Reuni%C3%A3o%20(R$%2070/hora%20por%20pessoa)%20no%20Ellite%20Coworking.",
+    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20a%20Sala%20de%20Reuni%C3%A3o%20(R$%2070/hora%20por%20pessoa)%20no%20Ellite%20Coworking.",
+  },
+  {
+    name: "Sala Privativa",
+    price: "Sob consulta",
+    period: "",
+    subtitle: "consulte valores e disponibilidade",
+    features: [
+      "Sala privativa no Ellite Coworking",
+      "Consulte as condições de uso",
+      "Contratação por hora ou diária",
+    ],
+    popular: false,
+    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20e%20disponibilidade%20da%20Sala%20Privativa%20no%20Ellite%20Coworking.",
   },
 ];
 
 const consultHref =
-  "https://wa.me/5511976790653?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20planos%20di%C3%A1rios%20e%20mensais%20no%20Ellite%20Coworking.";
+  "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20planos%20di%C3%A1rios%20no%20Ellite%20Coworking.";
 
 interface PlansSectionProps {
   onPlanClick?: (planName: string) => void;
@@ -46,7 +61,7 @@ const PlansSection = ({ onPlanClick }: PlansSectionProps) => {
   };
 
   const handleConsult = () => {
-    onPlanClick?.("Consulta Diária/Mensal");
+    onPlanClick?.("Consulta Diária");
     window.open(consultHref, "_blank", "noopener,noreferrer");
   };
 
@@ -67,10 +82,10 @@ const PlansSection = ({ onPlanClick }: PlansSectionProps) => {
           viewport={{ once: true }}
           className="text-muted-foreground text-center max-w-xl mx-auto mb-12"
         >
-          Pague por hora, sem burocracia. Perfeito para quem está de passagem ou precisa de um lugar de qualidade para algumas horas de trabalho.
+          Um coworking enxuto para profissionais e pequenas equipes de até 5 pessoas. Trabalhe por hora ou consulte a diária, sem burocracia.
         </motion.p>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto items-stretch">
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
@@ -78,7 +93,7 @@ const PlansSection = ({ onPlanClick }: PlansSectionProps) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              className={`glass-card rounded-2xl p-8 flex flex-col relative transition-all duration-500 ${
+              className={`glass-card rounded-2xl p-6 lg:p-8 flex flex-col relative transition-all duration-500 ${
                 plan.popular ? "md:scale-105 border-primary/30 glow-gold" : "glass-card-hover"
               }`}
             >
@@ -114,7 +129,7 @@ const PlansSection = ({ onPlanClick }: PlansSectionProps) => {
                     : "border border-border text-foreground hover:border-primary/50 hover:text-primary"
                 }`}
               >
-                Quero este plano
+                {plan.name === "Sala Privativa" ? "Consultar sala privativa" : "Quero este plano"}
               </button>
             </motion.div>
           ))}
@@ -124,15 +139,15 @@ const PlansSection = ({ onPlanClick }: PlansSectionProps) => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-3xl mx-auto mt-8"
+          className="max-w-6xl mx-auto mt-8"
         >
           <div className="glass-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="text-center md:text-left">
               <p className="font-serif text-lg font-bold text-foreground">
-                Precisa de plano <span className="text-gradient-gold">Diário</span> ou <span className="text-gradient-gold">Mensal</span>?
+                Precisa de plano <span className="text-gradient-gold">Diário</span>?
               </p>
               <p className="text-muted-foreground text-sm mt-1">
-                Consulte condições personalizadas para uso recorrente.
+                Consulte valores e condições para usar o espaço por diária.
               </p>
             </div>
             <button

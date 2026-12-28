@@ -7,7 +7,6 @@ import DifferentialsSection from "@/components/landing/DifferentialsSection";
 import GamifiedSection from "@/components/landing/GamifiedSection";
 import WhyChooseSection from "@/components/landing/WhyChooseSection";
 import ObjectionsSection from "@/components/landing/ObjectionsSection";
-import CalculatorSection from "@/components/landing/CalculatorSection";
 import PlansSection from "@/components/landing/PlansSection";
 import FAQSection from "@/components/landing/FAQSection";
 import FooterSection from "@/components/landing/FooterSection";
@@ -19,10 +18,10 @@ import { captureAttribution } from "@/lib/attribution";
 import Seo from "@/components/Seo";
 
 const faqs = [
-  { q: "Preciso assinar contrato longo?", a: "Não! Você pode usar por hora, diária ou mensal — sem fidelidade, sem burocracia. Ideal para quem está de passagem ou começando agora." },
-  { q: "A sala é privativa?", a: "Por enquanto só temos as estações de trabalho compartilhadas e a sala de reunião. É um ambiente onde profissionais dividem o espaço com tranquilidade e respeito." },
-  { q: "Como funciona o café e água?", a: "Café e água filtrada disponíveis sem custo adicional, durante todo o seu tempo de uso." },
-  { q: "Vocês são um coworking tradicional?", a: "Estamos começando! Hoje operamos um espaço enxuto, com estações compartilhadas e sala de reunião — perfeito pra quem precisa de algumas horas de produtividade em um lugar bem localizado em Moema." },
+  { q: "Preciso assinar contrato longo?", a: "Não! Você pode usar por hora ou diária — sem fidelidade, sem burocracia. Consulte os valores da diária pelo WhatsApp." },
+  { q: "Vocês têm sala privativa?", a: "Sim! Além das estações compartilhadas e da sala de reunião, agora temos sala privativa. Consulte valores e disponibilidade pelo WhatsApp." },
+  { q: "Como funciona o café e a água?", a: "A água filtrada é grátis. O café inclui até 3 cápsulas grátis; não é à vontade." },
+  { q: "Vocês são um coworking tradicional?", a: "Somos um coworking enxuto em Moema para profissionais e pequenas equipes de até 5 pessoas, com estações compartilhadas, sala de reunião e sala privativa. Trabalhamos com hora e diária." },
 ];
 
 const localBusinessJsonLd = {
@@ -67,7 +66,7 @@ const Index = () => {
     <main className="bg-background min-h-screen overflow-x-hidden">
       <Seo
         title="Coworking em Moema São Paulo | Ellite Coworking"
-        description="Estações de trabalho por hora e sala de reunião em Moema, São Paulo. Sem fidelidade, café e wi-fi inclusos. Av. Moema, 265."
+        description="Coworking enxuto em Moema para pequenas equipes de até 5 pessoas. Estações, sala de reunião e sala privativa. Hora ou diária. Av. Moema, 265."
         path="/"
         jsonLd={[localBusinessJsonLd, faqJsonLd]}
       />
@@ -82,7 +81,6 @@ const Index = () => {
       <WhyChooseSection />
       <GallerySection />
       <DifferentialsSection />
-      <CalculatorSection />
       <ObjectionsSection />
       <PlansSection onPlanClick={handlePlanClick} />
       <FAQSection />

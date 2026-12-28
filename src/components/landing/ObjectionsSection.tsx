@@ -15,12 +15,12 @@ const objections = [
   {
     icon: Sparkles,
     q: "Vocês são um coworking grande?",
-    a: "Somos um espaço enxuto e estamos crescendo — com estações compartilhadas e uma sala de reunião. Sem rodeios: é um ambiente prático, limpo e bem montado para quem precisa produzir.",
+    a: "Somos um coworking enxuto para profissionais e pequenas equipes de até 5 pessoas, com estações compartilhadas, sala de reunião e sala privativa. Um espaço prático para quem precisa produzir.",
   },
   {
     icon: Coffee,
     q: "Tem café, água e Wi-Fi de verdade?",
-    a: "Tem sim. Café, água filtrada e internet rápida o suficiente pra videocalls — tudo incluso, sem cobrança extra.",
+    a: "Tem sim. A água filtrada é grátis e o café inclui até 3 cápsulas grátis. O Wi-Fi também está incluso; o café não é à vontade.",
   },
 ];
 

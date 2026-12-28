@@ -6,7 +6,7 @@ const comparisons = [
   { label: "Internet de alta velocidade", without: false, with: true, icon: Wifi },
   { label: "Ambiente profissional", without: false, with: true, icon: Briefcase },
   { label: "Networking estratégico", without: false, with: true, icon: Users },
-  { label: "Café e água à vontade", without: false, with: true, icon: Coffee },
+  { label: "Água grátis e até 3 cápsulas de café grátis", without: false, with: true, icon: Coffee },
   { label: "Aumento de produtividade", without: false, with: true, icon: TrendingUp },
 ];
 
