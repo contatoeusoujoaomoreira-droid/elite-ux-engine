@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Instagram } from "lucide-react";
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/siteData";
 
 const ADDRESS = "Av. Moema, 265 - Indianópolis, São Paulo - SP, 04077-020";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
@@ -29,13 +30,13 @@ const FooterSection = () => {
                 <span className="break-words">{ADDRESS}</span>
               </a>
               <a
-                href="https://wa.me/5511942031169?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ellite%20Coworking."
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ellite%20Coworking.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 hover:text-primary transition-colors"
               >
                 <Phone className="w-4 h-4 text-primary flex-shrink-0" />
-                (11) 94203-1169 — WhatsApp
+                {WHATSAPP_DISPLAY} — WhatsApp
               </a>
               <a
                 href="mailto:ellitecoworking@gmail.com"

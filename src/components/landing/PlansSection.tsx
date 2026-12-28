@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check, Crown, MessageCircle } from "lucide-react";
+import { WHATSAPP_NUMBER } from "@/lib/siteData";
 
 const plans = [
   {
@@ -15,7 +16,7 @@ const plans = [
       "Sem fidelidade — pague só pelo que usar",
     ],
     popular: false,
-    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20garantir%20minha%20esta%C3%A7%C3%A3o%20por%20Hora%20(R$%2040)%20no%20Ellite%20Coworking.",
+    href: `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1!%20Gostaria%20de%20garantir%20minha%20esta%C3%A7%C3%A3o%20por%20Hora%20(R$%2040)%20no%20Ellite%20Coworking.`,
   },
   {
     name: "Sala de Reunião",
@@ -30,7 +31,7 @@ const plans = [
       "Ideal para reuniões com clientes",
     ],
     popular: true,
-    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20a%20Sala%20de%20Reuni%C3%A3o%20(R$%2070/hora%20por%20pessoa)%20no%20Ellite%20Coworking.",
+    href: `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20a%20Sala%20de%20Reuni%C3%A3o%20(R$%2070/hora%20por%20pessoa)%20no%20Ellite%20Coworking.`,
   },
   {
     name: "Sala Privativa",
@@ -44,12 +45,12 @@ const plans = [
       "Contratação por hora ou diária",
     ],
     popular: false,
-    href: "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20e%20disponibilidade%20da%20Sala%20Privativa%20no%20Ellite%20Coworking.",
+    href: `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20valores%20e%20disponibilidade%20da%20Sala%20Privativa%20no%20Ellite%20Coworking.`,
   },
 ];
 
 const consultHref =
-  "https://wa.me/5511942031169?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20planos%20di%C3%A1rios%20no%20Ellite%20Coworking.";
+  `https://wa.me/${WHATSAPP_NUMBER}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20planos%20di%C3%A1rios%20no%20Ellite%20Coworking.`;
 
 interface PlansSectionProps {
   onPlanClick?: (planName: string) => void;

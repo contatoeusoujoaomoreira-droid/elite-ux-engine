@@ -27,7 +27,7 @@ describe("Contatos dos planos", () => {
     const card = screen.getByRole("heading", { name }).parentElement!;
     fireEvent.click(within(card).getByRole("button", { name: button }));
     const url = new URL(open.mock.calls[0][0] as string);
-    expect(url.origin + url.pathname).toBe("https://wa.me/5511942031169");
+    expect(url.origin + url.pathname).toBe("https://wa.me/5511976790653");
     expect(url.searchParams.get("text")?.toLocaleLowerCase()).toContain(name.toLocaleLowerCase());
     expect(track).toHaveBeenCalledWith(trackedPlan);
   });
@@ -38,7 +38,7 @@ describe("Contatos dos planos", () => {
     render(<PlansSection onPlanClick={track} />);
     fireEvent.click(screen.getByRole("button", { name: "Consultar valores" }));
     const url = new URL(open.mock.calls[0][0] as string);
-    expect(url.origin + url.pathname).toBe("https://wa.me/5511942031169");
+    expect(url.origin + url.pathname).toBe("https://wa.me/5511976790653");
     expect(url.searchParams.get("text")).toContain("diários");
     expect(url.searchParams.get("text")).not.toMatch(/mensal|mensais/i);
     expect(track).toHaveBeenCalledWith("Consulta Diária");

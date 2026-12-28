@@ -2,8 +2,8 @@
 // Não importe nada aqui: este arquivo também é lido pelo vite.config.ts.
 
 export const SITE_URL = "https://ellitecoworking.com.br";
-export const WHATSAPP_NUMBER = "5511942031169";
-export const WHATSAPP_DISPLAY = "(11) 94203-1169";
+export const WHATSAPP_NUMBER = "5511976790653";
+export const WHATSAPP_DISPLAY = "(11) 97679-0653";
 export const ADDRESS_FULL = "Av. Moema, 265 - Indianópolis, São Paulo - SP, 04077-020";
 export const SOCIAL_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/Pr5mRcMKZMex5Toylu8SzTDoqV73/social-images/social-1774887364303-logo_cw.webp";
