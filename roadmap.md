@@ -1,4 +1,5 @@
 # Tarefas atuais
-- [x] Atualizar posicionamento, café, modalidades e contatos da landing page.
-- [x] Adicionar sala privativa sob consulta ao lado da sala de reunião.
-- [x] Conferir textos e botões no computador e celular.
+- [x] Café à vontade na sala de reunião; até 3 cápsulas grátis na estação e na sala privativa.
+- [x] Sala privativa para até 4 pessoas.
+- [x] SEO, AEO e GEO: dados estruturados no HTML, llms.txt, robots e sitemap atualizados.
+- [ ] Conectar o Google Search Console (depende do proprietário).

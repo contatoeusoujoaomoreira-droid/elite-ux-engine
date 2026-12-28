@@ -5,7 +5,7 @@ import { useRef } from "react";
 const items = [
   { icon: Wifi, title: "Wi-Fi Ultra Rápido", desc: "Conexão fibra dedicada para videocalls sem travamento" },
   { icon: Wind, title: "Ar Condicionado", desc: "Climatização individual em todas as salas" },
-  { icon: Coffee, title: "Café & Água", desc: "Água filtrada grátis e café com até 3 cápsulas grátis" },
+  { icon: Coffee, title: "Café & Água", desc: "Água filtrada grátis. Café à vontade na sala de reunião e até 3 cápsulas grátis nos demais espaços" },
   { icon: Shield, title: "Segurança 24h", desc: "Portaria, câmeras e acesso controlado" },
   { icon: MapPin, title: "Localização Prime", desc: "Moema, uma das regiões mais valorizadas de SP" },
   { icon: Clock, title: "Flexibilidade Total", desc: "Use por hora ou diária. Sem burocracia" },

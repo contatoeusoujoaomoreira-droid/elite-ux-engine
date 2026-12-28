@@ -44,3 +44,29 @@ describe("Contatos dos planos", () => {
     expect(track).toHaveBeenCalledWith("Consulta Diária");
   });
 });
+
+describe("Regras de café e capacidade dos planos", () => {
+  const card = (name: string) => {
+    render(<PlansSection />);
+    return within(screen.getByRole("heading", { name }).parentElement!);
+  };
+
+  it("a sala de reunião tem café à vontade, sem limite de cápsulas", () => {
+    const reuniao = card("Sala de Reunião");
+    expect(reuniao.getByText("Café à vontade")).toBeInTheDocument();
+    expect(reuniao.queryByText(/cápsulas/i)).not.toBeInTheDocument();
+  });
+
+  it("a sala privativa comporta até 4 pessoas e limita o café a 3 cápsulas grátis", () => {
+    const privativa = card("Sala Privativa");
+    expect(privativa.getByText("Sala privativa para até 4 pessoas")).toBeInTheDocument();
+    expect(privativa.getByText("Café: até 3 cápsulas grátis")).toBeInTheDocument();
+    expect(privativa.queryByText(/à vontade/i)).not.toBeInTheDocument();
+  });
+
+  it("a estação por hora mantém o limite de 3 cápsulas grátis", () => {
+    const estacao = card("Estação por Hora");
+    expect(estacao.getByText("Café: até 3 cápsulas grátis")).toBeInTheDocument();
+    expect(estacao.queryByText(/à vontade/i)).not.toBeInTheDocument();
+  });
+});

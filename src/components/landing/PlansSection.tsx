@@ -25,7 +25,7 @@ const plans = [
     features: [
       "Sala de reunião para atendimentos",
       "Wi-Fi de alta velocidade",
-      "Café: até 3 cápsulas grátis",
+      "Café à vontade",
       "Água filtrada grátis",
       "Ideal para reuniões com clientes",
     ],
@@ -36,10 +36,11 @@ const plans = [
     name: "Sala Privativa",
     price: "Sob consulta",
     period: "",
-    subtitle: "consulte valores e disponibilidade",
+    subtitle: "até 4 pessoas · consulte valores e disponibilidade",
     features: [
-      "Sala privativa no Ellite Coworking",
-      "Consulte as condições de uso",
+      "Sala privativa para até 4 pessoas",
+      "Café: até 3 cápsulas grátis",
+      "Água filtrada grátis",
       "Contratação por hora ou diária",
     ],
     popular: false,
